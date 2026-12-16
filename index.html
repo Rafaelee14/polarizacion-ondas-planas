@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polarización de Ondas Planas — Simulador interactivo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Three.js por importmap -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Polarización de Ondas Planas Electromagnéticas</h1>
+    <p class="subtitle">
+      Onda viajando en +z. Convención de giro: visto desde <strong>+z</strong> mirando hacia el origen.
+    </p>
+  </header>
+
+  <main class="layout">
+    <!-- Escena 3D -->
+    <section class="canvas-3d">
+      <div id="scene3d"></div>
+    </section>
+
+    <!-- Panel de controles y resultados -->
+    <aside class="panel">
+      <div class="controls">
+        <h2>Controles</h2>
+
+        <label>
+          E<sub>0x</sub> = <span id="valE0x">1.00</span>
+          <input type="range" id="E0x" min="0" max="2" step="0.01" value="1" />
+        </label>
+
+        <label>
+          E<sub>0y</sub> = <span id="valE0y">1.00</span>
+          <input type="range" id="E0y" min="0" max="2" step="0.01" value="1" />
+        </label>
+
+        <label>
+          φ<sub>x</sub> = <span id="valPhiX">0.00 rad</span>
+          <input type="range" id="phiX" min="-3.14" max="3.14" step="0.01" value="0" />
+        </label>
+
+        <label>
+          φ<sub>y</sub> = <span id="valPhiY">-1.57 rad</span>
+          <input type="range" id="phiY" min="-3.14" max="3.14" step="0.01" value="-1.5708" />
+        </label>
+
+        <div class="presets">
+          <h3>Presets</h3>
+          <button data-preset="linX">Lineal X</button>
+          <button data-preset="linY">Lineal Y</button>
+          <button data-preset="lin45">Lineal 45°</button>
+          <button data-preset="circRH">Circular RH</button>
+          <button data-preset="circLH">Circular LH</button>
+          <button data-preset="ellip">Elíptica</button>
+        </div>
+
+        <div class="toggles">
+          <label class="checkbox">
+            <input type="checkbox" id="showH" /> Mostrar H
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="showS" /> Mostrar S (Poynting)
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="showFilter" /> Filtro polarizador
+          </label>
+          <label id="filterAngleWrap" style="display:none;">
+            θ = <span id="valTheta">0°</span>
+            <input type="range" id="theta" min="0" max="180" step="1" value="0" />
+          </label>
+        </div>
+
+        <button id="togglePlay">⏸ Pausar</button>
+      </div>
+
+      <div class="results">
+        <h2>Resultados en tiempo real</h2>
+        <table>
+          <tr><td>Tipo de polarización</td><td id="resType">—</td></tr>
+          <tr><td>Sentido de giro</td><td id="resSense">—</td></tr>
+          <tr><td>Relación axial (AR)</td><td id="resAR">—</td></tr>
+          <tr><td>Ángulo de inclinación τ</td><td id="resTau">—</td></tr>
+          <tr><td>Intensidad transmitida (Malus)</td><td id="resMalus">—</td></tr>
+        </table>
+      </div>
+
+      <details class="convention">
+        <summary>⚠️ Convención de sentido de giro</summary>
+        <p>
+          Con <strong>E(z,t) = E₀ₓ cos(kz − ωt + φₓ) x̂ + E₀ᵧ cos(kz − ωt + φᵧ) ŷ</strong>
+          y <strong>δ = φᵧ − φₓ</strong>:
+        </p>
+        <ul>
+          <li>δ = 0 o π → lineal.</li>
+          <li>E₀ₓ = E₀ᵧ y δ = ±π/2 → circular.</li>
+          <li>δ ∈ (0, π) → dextrógira (RH) vista desde +z hacia el origen.</li>
+          <li>δ ∈ (−π, 0) → levógira (LH).</li>
+        </ul>
+      </details>
+    </aside>
+
+    <!-- Vista transversal 2D -->
+    <section class="canvas-2d">
+      <h2>Vista transversal (plano xy)</h2>
+      <canvas id="transverse" width="360" height="360"></canvas>
+    </section>
+
+    <!-- Quiz -->
+    <section class="quiz">
+      <h2>Autoevaluación</h2>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <script type="module" src="ui.js"></script>
+</body>
+</html>
