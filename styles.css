@@ -157,3 +157,36 @@ button#togglePlay {
   padding: 0.5rem; margin-top: 0.3rem; cursor: pointer;
 }
 .quiz-option:hover { background: #3a4658; }
+/* Header con logo */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.header-logo img {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+
+.header-text {
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .header-text {
+    text-align: center;
+  }
+  .header-logo img {
+    height: 55px;
+  }
+}
