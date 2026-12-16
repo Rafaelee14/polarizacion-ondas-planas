@@ -85,7 +85,10 @@ showHChk.addEventListener("change", () => {
   state.showH = showHChk.checked;
   S.hLine.visible = state.showH;
 });
-showSChk.addEventListener("change", () => (state.showS = showSChk.checked));
+showSChk.addEventListener("change", () => {
+  state.showS = showSChk.checked;
+  S.sArrows.forEach((a) => (a.visible = state.showS));
+});
 showFilterChk.addEventListener("change", () => {
   state.showFilter = showFilterChk.checked;
   filterWrap.style.display = state.showFilter ? "block" : "none";
@@ -200,6 +203,25 @@ function updateWaveGeometry() {
   S.projLine.computeLineDistances();
 
   drawTransverse(E0);
+    // Actualizar flechas de S (Poynting)
+  if (state.showS) {
+    const count = S.sArrows.length;
+    for (let i = 0; i < count; i++) {
+      const z = Z_MIN + ((Z_MAX - Z_MIN) * i) / (count - 1);
+      const E = evalE(
+        z, state.t,
+        state.E0x, state.E0y, state.phiX, state.phiY,
+        state.k, state.omega
+      );
+      // S = |E|^2 / η, con η = 1 para visualización
+      const mag = E.x * E.x + E.y * E.y;
+      const len = Math.max(mag * 0.5, 0.01);
+      const arrow = S.sArrows[i];
+      arrow.position.set(0, 0, z);
+      arrow.setDirection(new THREE.Vector3(0, 0, 1));
+      arrow.setLength(len, len * 0.25, len * 0.15);
+    }
+  }
 }
 
 // ---------- Vista transversal 2D ----------

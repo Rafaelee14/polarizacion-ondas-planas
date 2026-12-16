@@ -77,6 +77,20 @@ export function createScene(container) {
     new THREE.LineDashedMaterial({ color: 0x4cc9f0, dashSize: 0.1, gapSize: 0.05 })
   );
   scene.add(projLine);
+    // Flechas del vector de Poynting S a lo largo de z
+  const S_ARROW_COUNT = 20;
+  const sArrows = [];
+  for (let i = 0; i < S_ARROW_COUNT; i++) {
+    const arrow = new THREE.ArrowHelper(
+      new THREE.Vector3(0, 0, 1),        // dirección +z
+      new THREE.Vector3(0, 0, 0),        // origen (se actualiza luego)
+      1,                                  // longitud (se actualiza luego)
+      0x00ff88                            // color verde
+    );
+    arrow.visible = false;
+    scene.add(arrow);
+    sArrows.push(arrow);
+  }
 
   function resize() {
     const w = container.clientWidth;
@@ -96,6 +110,7 @@ export function createScene(container) {
     hLine,
     eArrow,
     projLine,
+    sArrows,
     N,
     resize,
   };
